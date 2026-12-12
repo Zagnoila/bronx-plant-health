@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plant Health Check | Mi Oh My Farms student project</title>
+  <meta name="description" content="Learn to recognize a plant and look for signs of stress in a single photo. An independent AgTech student project inspired by Mi Oh My Farms in the Bronx.">
+  <meta name="theme-color" content="#faf8ed">
+  <link rel="icon" href="sprout.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Nunito+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="check.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M5.5 18.5C1 8 11 5 21 3c0 12-4 20-15.5 15.5ZM3 21l11-11"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M7 6.5 9 3h6l2 3.5h3a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap top">
+      <a href="./" aria-label="Plant Health Check home"><img class="logo" src="mi-oh-my.png" width="500" height="139" alt="Mi Oh My Hydroponic Farms"></a>
+      <nav aria-label="Grower resources">
+        <button data-open="how">How it works</button>
+        <button data-open="tips">Photo tips</button>
+        <a class="outline" href="https://www.miohmyfarms.com/" target="_blank" rel="noopener">Visit the farm <svg class="icon"><use href="#external"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="start" aria-labelledby="headline">
+      <div class="intro">
+        <div class="eyebrow">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          The Bronx, NY
+        </div>
+        <h1 id="headline">Plant health <br>check<svg viewBox="0 0 68 64" aria-hidden="true" class="rays"><path d="M6 32C2 23 3 2 9 2s4 20-3 30m13 7c4-13 21-34 26-27s-12 19-26 27m8 12c15-8 37-11 38-4s-21 7-38 4"/></svg></h1>
+        <p>Use one photo to identify your plant, spot signs of stress, and learn what to check next.</p>
+        <img class="garden" src="bronx-greens.webp" width="1706" height="922" alt="A tray of microgreens growing in front of Bronx apartments and a rooftop water tower." fetchpriority="high">
+      </div>
+
+      <div class="card" id="card">
+        <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label="Select a plant photo">
+        <div id="picker">
+          <button id="drop" type="button">
+            <svg class="drawing" viewBox="0 0 152 117" aria-hidden="true">
+              <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke="#3d5124">
+                <rect x="30" y="19" width="76" height="83" rx="6" transform="rotate(-14 68 60)" fill="#dfe7bd"/>
+                <g transform="rotate(9 88 61)">
+                  <rect x="49" y="15" width="76" height="87" rx="6" fill="#fffef5"/>
+                  <rect x="57" y="23" width="60" height="59" rx="2" fill="#f3efcb" stroke-width="2"/>
+                  <path d="M87 81C84 65 87 51 97 43M86 67 74 57" fill="none"/>
+                  <path d="M88 56Q81 33 111 30q1 27-23 26Z" fill="#8ba738"/>
+                  <path d="M84 65Q64 67 63 46q20-1 21 19Z" fill="#acc65d"/>
+                  <path d="m88 57 13-15M84 65 73 56" fill="none" stroke-width="2"/>
+                </g>
+                <path d="m19 33-9-4m16-6-6-10m16 4-1-11m102 75 8 3m-14 6 6 8" fill="none" stroke-width="3"/>
+              </g>
+            </svg>
+            <span class="dropTitle">Add a plant photo</span>
+            <span class="hint"><span>Drag and drop an image here or</span><span>Choose a clear close-up of the leaves.</span></span>
+            <span class="primary"><svg class="icon"><use href="#upload"/></svg>Choose photo</span>
+            <span class="formats">JPG, PNG or WebP · Up to 12 MB</span>
+          </button>
+          <button id="sample">
+            <img src="basil.jpg" alt="" width="58" height="58">
+            <span><small>No photo handy?</small>Try a sample photo</span>
+            <svg class="icon"><use href="#arrow"/></svg>
+          </button>
+        </div>
+        <div id="confirm" hidden>
+          <div class="row"><h2>Check your photo</h2><button class="plain" id="remove" aria-label="Remove photo"><svg class="icon"><use href="#close"/></svg></button></div>
+          <img id="preview" alt="Selected plant">
+          <p>Make sure the leaves are in focus. Checking sends this photo to Kindwise for analysis.</p>
+          <button id="analyze" class="primary"><svg class="icon"><use href="#leaf"/></svg><span>Check plant health</span></button>
+          <button class="text" id="replace">Choose another photo</button>
+        </div>
+        <p id="status" role="status"></p>
+      </div>
+    </section>
+
+    <section hidden id="report" aria-labelledby="name">
+      <div class="row reportBar">
+        <button class="text" id="again"><svg class="icon back"><use href="#arrow"/></svg>Check another plant</button>
+        <span class="eyebrow" id="mode"></span>
+      </div>
+      <div class="reportGrid">
+        <div>
+          <img id="resultPhoto" alt="Plant photo">
+          <p class="fine" id="sampleCredit" hidden>Saved example · <a href="https://commons.wikimedia.org/wiki/File:Sweet_basil_leaves.jpg" target="_blank" rel="noopener">Photo by TheTechnician27</a></p>
+        </div>
+        <div class="findings">
+          <h1 id="name" tabindex="-1"></h1>
+          <p id="scientific"></p>
+          <p id="confidence"></p>
+          <section class="health">
+            <h2><svg class="icon"><use href="#leaf"/></svg><span id="healthTitle"></span></h2>
+            <p id="advice"></p>
+          </section>
+          <details id="plantInfo">
+            <summary>Plant information</summary>
+            <div id="about"></div>
+          </details>
+          <details id="issues">
+            <summary>Possible issue and care</summary>
+            <div id="issue"></div>
+          </details>
+          <p class="fine">Photo matches are estimates. Compare them with what you see before taking action.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside aria-labelledby="farm">
+    <div class="wrap mission">
+      <img src="sprout.svg" width="74" height="74" alt="">
+      <div>
+        <h2 id="farm">Rooted in the Bronx</h2>
+        <p>Mi Oh My Farms is a worker-owned cooperative growing microgreens and mushrooms. Its hands-on classes help neighbors grow food, and shared ownership builds wealth for BIPOC growers.</p>
+      </div>
+      <a href="https://www.miohmyfarms.com/mission" target="_blank" rel="noopener">Explore the mission <svg class="icon"><use href="#external"/></svg></a>
+    </div>
+  </aside>
+  <footer class="wrap">
+    <span>Independent student project for Change Food for Good’s Intro to AgTech.</span>
+    <a href="https://www.kindwise.com/plant-id" target="_blank" rel="noopener">Plant identification by Kindwise <svg class="icon"><use href="#external"/></svg></a>
+  </footer>
+
+  <dialog id="tips" aria-labelledby="tipsTitle">
+    <form method="dialog"><button class="plain" aria-label="Close photo tips"><svg class="icon"><use href="#close"/></svg></button></form>
+    <svg class="icon"><use href="#camera"/></svg>
+    <h2 id="tipsTitle">Photo tips</h2>
+    <ul>
+      <li><b>Choose one plant.</b> Fill the frame with a few leaves and a little stem.</li>
+      <li><b>Use soft daylight.</b> Avoid harsh shadows, glare and color filters.</li>
+      <li><b>Show the problem.</b> Keep any spots, holes or curled edges in focus alongside a healthy leaf.</li>
+    </ul>
+    <p>Use a plant photo only. This tool does not identify mushrooms or determine whether something is safe to eat.</p>
+  </dialog>
+  <dialog id="how" aria-labelledby="howTitle">
+    <form method="dialog"><button class="plain" aria-label="Close instructions"><svg class="icon"><use href="#close"/></svg></button></form>
+    <svg class="icon"><use href="#leaf"/></svg>
+    <h2 id="howTitle">How it works</h2>
+    <ol>
+      <li><b>Choose a photo.</b> Review it on your device before sending it.</li>
+      <li><b>Check plant health.</b> Kindwise compares the image with known plants and checks for visible signs of stress.</li>
+      <li><b>Read the result.</b> The plant match score measures how closely the photo fits the suggested species. Health is a separate assessment.</li>
+    </ol>
+    <p>The sample opens a saved basil result. It uses no new identification credits.</p>
+  </dialog>
+</body>
+</html>

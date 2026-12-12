@@ -1,0 +1,168 @@
+:root {
+  --wine: #501529;
+  --ink: #252e21;
+  --leaf: #435a24;
+  --olive: #738d36;
+  --muted: #596150;
+  --line: #dbdcca;
+  --paper: #fbf9f0;
+  --title: Manrope, system-ui, sans-serif;
+  font: 17px/1.5 "Nunito Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body, h1, h2, p, figure { margin: 0 }
+[hidden], .symbols { display: none !important }
+button, a { -webkit-tap-highlight-color: transparent; color: inherit }
+button { padding: 0; border: none; cursor: pointer; background: none; font: inherit }
+button:disabled { cursor: wait; opacity: .65 }
+a { text-underline-offset: .23em }
+button, nav a { transition: background .18s, color .18s, transform .18s }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #95721b; outline-offset: 5px }
+a:hover, nav button:hover, button.text:hover { color: var(--wine); text-decoration: underline }
+img { display: block; max-width: 100%; object-fit: cover }
+.icon { height: 1.2em; width: 1.2em; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; fill: none; flex: none }
+.wrap { width: min(1170px, 87%); margin-inline: auto }
+header { border-bottom: 1px solid var(--line) }
+.top, nav, footer, .row, .reportBar, .mission, #sample, .health h2 { display: flex; align-items: center }
+.top, .row, footer { justify-content: space-between }
+.top { min-height: 97px; gap: 32px }
+.logo { width: 218px; height: auto }
+nav { gap: 38px; font-size: .95rem; font-weight: 800 }
+nav a, .mission a, footer a, .text, .primary { display: inline-flex; gap: 8px; align-items: center; justify-content: center }
+nav .outline { padding: 11px 20px; color: var(--wine); border: 1.5px solid currentColor; border-radius: 50px; text-decoration: none }
+nav .outline:hover { background: var(--wine); color: #fff }
+nav .icon, .mission .icon, footer .icon { width: 1em; height: 1em }
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 7%; padding: clamp(44px,4.6vw,75px) 0 }
+.eyebrow { display: flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; color: var(--leaf) }
+.eyebrow .icon { width: 19px; height: 19px; stroke-width: 2.3 }
+h1, h2, .dropTitle { font-family: var(--title); font-weight: 800; color: var(--wine) }
+.intro h1 { font-size: clamp(3.6rem,6.4vw,5.1rem); line-height: .99; margin: 15px 0 22px; letter-spacing: -.055em }
+.rays { fill: var(--olive); height: .56em; vertical-align: top; margin: .08em 0 0 .12em; transform: rotate(-6deg) }
+.intro p { font-size: clamp(1rem,1.38vw,1.18rem); max-width: 41ch; line-height: 1.48; color: #414838 }
+.garden { height: auto; width: 100%; margin: 27px 0 0 -1% }
+.card { padding: clamp(20px,2.1vw,32px); border: 1px solid #dfdecf; border-radius: 30px; background: #fffefa; box-shadow: 0 13px 38px #4632170d,0 3px 6px #45250e05 }
+#drop { padding: 42px 15px 36px; width: 100%; border: 2px dashed #a3af7c; border-radius: 19px; background: #f6f8ec; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 373px }
+#drop:hover, #drop.over { background: #edf2d9; border-color: var(--leaf) }
+#drop.over * { pointer-events: none }
+.drawing { width: 126px; margin-bottom: 21px; transition: transform .2s }
+#drop:hover .drawing { transform: translateY(-3px) rotate(-4deg) }
+.dropTitle { font-size: clamp(1.35rem,2vw,1.65rem); letter-spacing: -.04em; line-height: 1.24 }
+.hint { color: var(--muted); margin: 7px 0 22px; font-size: .96rem }
+.primary { padding: 15px 29px; border-radius: 50px; background: var(--wine); color: #fff; font-weight: 800; gap: 11px; font-size: 1rem; line-height: 1.3; min-width: 204px }
+#drop:hover .primary, button.primary:hover { background: #70243c }
+.hint span:last-child { display: none }
+.formats, #sample small, .fine, footer { color: var(--muted); font-size: .84rem }
+.formats { margin-top: 16px }
+#sample { margin-top: 24px; width: 100%; text-align: left; gap: 16px; font-size: 1rem; font-weight: 800; color: var(--leaf); padding-inline: 4px }
+#sample small { display: block; font-weight: 600 }
+#sample img { border-radius: 14px; object-position: 28% center }
+#sample svg { margin-left: auto; width: 24px; height: 24px; transition: transform .18s }
+#sample:hover svg { transform: translateX(4px) }
+#sample:hover span { color: var(--wine) }
+aside { background: #ebefdb; border-block: 1px solid #dadebf }
+.mission { gap: 27px; padding: 36px 0; color: #334820 }
+.mission img { flex: none }
+h2 { letter-spacing: -.035em; font-size: 1.35rem; line-height: 1.25 }
+.mission h2 { color: inherit; margin-bottom: 7px }
+.mission p { max-width: 71ch; font-size: .96rem }
+.mission a { margin-left: auto; flex: none; font-weight: 800; font-size: .93rem }
+footer { padding: 24px 0; gap: 10px; font-size: .8rem }
+footer a { text-decoration: none }
+.plain { padding: 9px; border-radius: 50%; display: grid; background: #efeedf }
+.plain:hover { background: #e3e6ce }
+#confirm { text-align: center }
+#preview { width: 100%; height: clamp(205px,23vw,302px); margin-top: 20px; border-radius: 15px; object-fit: contain; background: #f1f2e7 }
+#confirm p { margin: 18px auto; color: var(--muted); font-size: .94rem; max-width: 39ch }
+.text { color: var(--leaf); font-weight: 800; font-size: .95rem }
+#replace { display: block; margin: 15px auto 0 }
+#status:not(:empty) { color: #842136; font-weight: 700; font-size: .92rem; text-align: center; margin-top: 16px }
+#analyze[aria-busy=true] svg { display: none }
+#analyze[aria-busy=true]::before { content: ""; width: 16px; height: 16px; border: 2px solid; border-right-color: transparent; border-radius: 50%; animation: turn .8s linear infinite }
+@keyframes turn { to {transform: rotate(360deg)} }
+dialog { padding: 33px; width: min(92%,500px); color: var(--ink); border: none; border-radius: 22px; background: var(--paper) }
+dialog::backdrop { background: #1c23196e }
+dialog .plain { float: right }
+dialog > svg.icon { color: var(--leaf); width: 32px; height: 32px; margin-bottom: 6px }
+dialog h2 { font-size: 1.75rem }
+dialog ul, dialog ol, #issue ul { padding-left: 1.3em }
+li { padding-left: .2em; margin: 8px 0 }
+li::marker { color: var(--leaf); font-weight: 800 }
+dialog p { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 14px }
+#report { padding: 40px 0 72px }
+.reportBar { margin-bottom: 32px; gap: 1rem }
+.reportGrid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 6%; align-items: start }
+.back { transform: rotate(180deg) }
+#resultPhoto { width: 100%; max-height: 480px; border-radius: 20px; object-fit: contain; background: #e7eada }
+.findings { min-width: 0; overflow-wrap: anywhere }
+#name { font-size: clamp(2rem,4vw,3.35rem); letter-spacing: -.045em; line-height: 1.05; outline: none }
+#scientific { font-size: 1.07rem; margin: 8px 0; font-style: italic; color: var(--muted) }
+#confidence { color: var(--leaf); font-weight: 800 }
+.health { background: #e8efd5; border-radius: 17px; padding: 23px; margin: 23px 0; color: #334820 }
+.health.caution { background: #f9eacc; color: #5f4110 }
+.health h2 { color: inherit; gap: 9px; margin-bottom: 8px }
+details { border-bottom: 1px solid var(--line) }
+summary { display: flex; align-items: center; justify-content: space-between; font-weight: 800; color: var(--wine); cursor: pointer; font-family: var(--title); padding: 15px 0 }
+summary::after { content: '+'; font-size: 1.45rem; line-height: 1 }
+summary::-webkit-details-marker { display: none }
+details[open] summary::after { content: '−' }
+details p, figure { margin: 0 0 13px }
+figure img { width: auto; height: auto; max-height: 275px; border-radius: 12px; margin-bottom: 7px }
+.fine { margin-top: 15px }
+@media(max-width:960px) {
+  .wrap { width: 91% }
+  nav { gap: 20px }
+  .logo { width: 187px }
+  .hero { gap: 4% }
+  .intro h1 { font-size: 6.6vw }
+  .intro p { font-size: 1rem }
+  .mission { gap: 16px }
+  #drop { min-height: 332px; padding: 28px 10px }
+}
+@media(max-width:760px) {
+  .wrap { width: min(90%,540px) }
+  .top { min-height: 74px; gap: 8px }
+  .logo { width: clamp(132px,37vw,177px) }
+  nav { font-size: .81rem; gap: 15px }
+  nav .outline { display: none }
+  .hero { display: flex; flex-direction: column; align-items: stretch; gap: 22px; padding: 31px 0 38px }
+  .intro { display: contents }
+  .eyebrow { font-size: .69rem }
+  .intro h1 { font-size: clamp(2.1rem,9.25vw,3.2rem); margin: -13px 0 -10px; letter-spacing: -.055em }
+  .intro h1 br { display: none }
+  .rays { height: .48em; margin-top: .03em }
+  .garden { order: 2; margin: 6px auto 0; width: 94% }
+  .card { padding: 15px; border-radius: 22px }
+  #drop { min-height: 272px; padding: 23px 5px; border-radius: 14px }
+  .drawing { width: 90px; margin-bottom: 12px }
+  .primary { padding: 13px 24px; font-size: .97rem }
+  .hint span:first-child { display: none }
+  .hint span:last-child { display: inline }
+  .hint { font-size:.91rem; margin: 5px 0 15px }
+  .formats { font-size: .77rem; margin-top: 13px }
+  #sample { gap: 12px; font-size:.95rem; margin: 15px auto 0 }
+  #sample img { width: 49px; height: 49px }
+  .mission { display: grid; grid-template-columns: 48px 1fr; gap: 14px; padding-block: 27px; align-items: start }
+  .mission img { width: 48px; height: 48px }
+  .mission a { grid-column: 2; justify-self: start; margin: 0 }
+  .mission p { font-size:.91rem }
+  footer { flex-direction: column; text-align: center; gap: 12px; line-height:1.4 }
+  #report { padding: 23px 0 42px }
+  .reportGrid { display: block }
+  .reportBar { margin-bottom: 20px }
+  #resultPhoto { max-height: 305px }
+  #name { margin-top: 23px }
+  .health { padding: 18px }
+  .reportBar .eyebrow { letter-spacing: .06em; text-align: right }
+}
+@media(max-width:390px) {
+  nav { gap: 9px; font-size: .75rem }
+  .intro h1 { font-size: 9vw }
+  .mission { display:block }
+  .mission img { display:none }
+  .mission a { margin-top: 15px }
+}
+@media(prefers-reduced-motion:reduce) {
+  * { transition:none!important; animation:none!important }
+}

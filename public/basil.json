@@ -1,0 +1,53 @@
+{
+  "is_plant": {
+    "binary": true
+  },
+  "is_healthy": {
+    "binary": true
+  },
+  "classification": {
+    "suggestions": [
+      {
+        "name": "Ocimum basilicum",
+        "probability": 0.9745,
+        "details": {
+          "common_names": [
+            "sweet basil",
+            "Basil"
+          ],
+          "description": {
+            "value": "Sweet basil is a culinary herb in the mint family. Look for pairs of smooth, oval leaves along an upright stem. In this photo, the new leaves meet in the center of the shoot."
+          }
+        },
+        "similar_images": [
+          {
+            "url": "https://plant-id.ams3.cdn.digitaloceanspaces.com/similar_images/5/52a/f0e5b96f1992a44b963b20eea867e7bfcba2c.jpeg",
+            "license_name": "CC BY-NC-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "citation": "FlowerChecker s.r.o."
+          }
+        ]
+      }
+    ]
+  },
+  "disease": {
+    "suggestions": [
+      {
+        "name": "feeding damage by insects",
+        "probability": 0.0075,
+        "details": {
+          "common_names": null,
+          "description": "Look for holes, notches along the leaf edge or winding trails across the leaf. Compare more than one leaf before drawing a conclusion."
+        },
+        "similar_images": [
+          {
+            "url": "https://plant-id.ams3.cdn.digitaloceanspaces.com/similar_images/5/2d1/376374d03590b451a2c687cdfb3fda7b9f2b9.jpg",
+            "license_name": "CC BY-NC-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "citation": "FlowerChecker s.r.o."
+          }
+        ]
+      }
+    ]
+  }
+}
