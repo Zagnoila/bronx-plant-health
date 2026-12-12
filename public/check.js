@@ -59,13 +59,14 @@ drop.ondrop = e => {
 
 // Only the resized photo leaves the browser, and only after a second click.
 async function prepare(file) {
-  const id = ++selection;
-  statusLine.textContent = "";
+  reset();
+  const id = selection;
   if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 12 * 1024 * 1024) {
     statusLine.textContent = "Choose a JPG, PNG or WebP up to 12 MB.";
     return;
   }
   try {
+    statusLine.textContent = "Preparing your photo…";
     const photo = new Image();
     photo.src = await new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -85,6 +86,7 @@ async function prepare(file) {
     context.drawImage(photo, 0, 0, canvas.width, canvas.height);
     currentImage = canvas.toDataURL("image/jpeg", .86);
     byId("preview").src = currentImage;
+    statusLine.textContent = "";
     byId("picker").hidden = true;
     byId("confirm").hidden = false;
     analyze.focus({preventScroll:true});
@@ -143,7 +145,7 @@ function showResults(result, image, sample) {
     : "Try a well-lit photo of the affected leaves for a clearer assessment.";
 
   byId("plantInfo").open = byId("issues").open = false;
-  byId("issues").querySelector("summary").textContent = healthy ? "What else did the check consider?" : "Possible issue and care";
+  byId("issues").querySelector("summary").textContent = healthy === false ? "Possible issue and care" : "What else did the check consider?";
   const about = byId("about");
   const issue = byId("issue");
   about.replaceChildren();
@@ -158,7 +160,7 @@ function showResults(result, image, sample) {
     const details = condition.details || {};
     if (details.description) add(issue, "p", details.description.value || details.description);
     reference(issue, condition);
-    if (!healthy) {
+    if (healthy === false) {
       const groups = Object.entries(details.treatment || {}).filter(([, list]) => Array.isArray(list) && list.length);
       if (!groups.length) add(issue, "p", "No care steps were returned. Ask a local grower to take a look.");
       for (const [type, steps] of groups) {
@@ -190,14 +192,12 @@ analyze.onclick = async () => {
     });
     if (!response.ok) throw new Error("Service unavailable");
     const result = await response.json();
-    console.log("Plant identification result", result);
     if (!result.is_plant?.binary) {
       statusLine.textContent = "No plant detected. Try a closer photo of a leaf or stem.";
       return;
     }
     showResults(result, currentImage, false);
-  } catch (error) {
-    console.error('Error: ', error);
+  } catch {
     statusLine.textContent = "The live check is unavailable. Try again later, or remove this photo to view the sample.";
   } finally {
     controls.forEach(button => button.disabled = false);
@@ -208,9 +208,10 @@ analyze.onclick = async () => {
 
 byId("sample").onclick = async () => {
   const id = ++selection;
-  statusLine.textContent = "";
+  statusLine.textContent = "Opening the basil example…";
   try {
     const response = await fetch("basil.json");
+    if (!response.ok) throw new Error("Sample unavailable");
     const data = await response.json();
     if (id === selection) showResults(data, "basil.jpg", true);
   } catch {

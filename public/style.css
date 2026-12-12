@@ -34,14 +34,18 @@ nav a, .mission a, footer a, .text, .primary { display: inline-flex; gap: 8px; a
 nav .outline { padding: 11px 20px; color: var(--wine); border: 1.5px solid currentColor; border-radius: 50px; text-decoration: none }
 nav .outline:hover { background: var(--wine); color: #fff }
 nav .icon, .mission .icon, footer .icon { width: 1em; height: 1em }
-.hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 7%; padding: clamp(44px,4.6vw,75px) 0 }
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 7%; padding: clamp(38px,3.7vw,60px) 0 }
 .eyebrow { display: flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; color: var(--leaf) }
 .eyebrow .icon { width: 19px; height: 19px; stroke-width: 2.3 }
 h1, h2, .dropTitle { font-family: var(--title); font-weight: 800; color: var(--wine) }
-.intro h1 { font-size: clamp(3.6rem,6.4vw,5.1rem); line-height: .99; margin: 15px 0 22px; letter-spacing: -.055em }
+.intro h1 { font-size: clamp(3.6rem,6vw,4.7rem); line-height: 1; margin: 14px 0 18px; letter-spacing: -.055em }
 .rays { fill: var(--olive); height: .56em; vertical-align: top; margin: .08em 0 0 .12em; transform: rotate(-6deg) }
 .intro p { font-size: clamp(1rem,1.38vw,1.18rem); max-width: 41ch; line-height: 1.48; color: #414838 }
-.garden { height: auto; width: 100%; margin: 27px 0 0 -1% }
+.garden { width: 100%; margin: 23px 0 0 }
+.garden img { width: 100%; aspect-ratio: 2.2; border-radius: 20px; object-position: 50% 12%; margin-bottom: 10px }
+.garden figcaption { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: .8rem; font-weight: 600 }
+.garden a { text-decoration: none }
+.garden a:hover { text-decoration: underline }
 .card { padding: clamp(20px,2.1vw,32px); border: 1px solid #dfdecf; border-radius: 30px; background: #fffefa; box-shadow: 0 13px 38px #4632170d,0 3px 6px #45250e05 }
 #drop { padding: 42px 15px 36px; width: 100%; border: 2px dashed #a3af7c; border-radius: 19px; background: #f6f8ec; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 373px }
 #drop:hover, #drop.over { background: #edf2d9; border-color: var(--leaf) }
@@ -107,7 +111,7 @@ summary { display: flex; align-items: center; justify-content: space-between; fo
 summary::after { content: '+'; font-size: 1.45rem; line-height: 1 }
 summary::-webkit-details-marker { display: none }
 details[open] summary::after { content: '−' }
-details p, figure { margin: 0 0 13px }
+details p, details figure { margin: 0 0 13px }
 figure img { width: auto; height: auto; max-height: 275px; border-radius: 12px; margin-bottom: 7px }
 .fine { margin-top: 15px }
 @media(max-width:960px) {
@@ -132,7 +136,8 @@ figure img { width: auto; height: auto; max-height: 275px; border-radius: 12px; 
   .intro h1 { font-size: clamp(2.1rem,9.25vw,3.2rem); margin: -13px 0 -10px; letter-spacing: -.055em }
   .intro h1 br { display: none }
   .rays { height: .48em; margin-top: .03em }
-  .garden { order: 2; margin: 6px auto 0; width: 94% }
+  .garden { order: 2; margin-top: 4px }
+  .garden img { aspect-ratio: 1.75; border-radius: 16px }
   .card { padding: 15px; border-radius: 22px }
   #drop { min-height: 272px; padding: 23px 5px; border-radius: 14px }
   .drawing { width: 90px; margin-bottom: 12px }
